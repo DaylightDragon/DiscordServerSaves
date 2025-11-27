@@ -1,0 +1,52 @@
+<configuration>
+	<conversionRule conversionWord="myCustomHighlighting" converterClass="org.daylight.jda.utils.logging.slf4j.MyCustomHighlighting" />
+	<conversionRule conversionWord="skipLevel" converterClass="org.daylight.jda.utils.logging.slf4j.SkipLevelConverter" />
+	<conversionRule conversionWord="resetColor" converterClass="org.daylight.jda.utils.logging.slf4j.ResetColorConverter" />
+	
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+			<charset>UTF-8</charset>
+			<Pattern>%resetColor%d{yyyy.MM.dd HH:mm:ss.SSS} [%thread | %logger{36}] [%highlight(%level)] %myCustomHighlighting(%msg)</Pattern>
+		</encoder>
+	</appender>
+	
+	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+	  <encoder>
+		<charset>UTF-8</charset>
+	  	<pattern>%resetColor%d{yyyy.MM.dd HH:mm:ss.SSS} [%thread%skipLevel</pattern>
+	  </encoder>
+  	</appender>
+  	
+  	<appender name="SystemErrors" class="ch.qos.logback.core.ConsoleAppender">
+	  <encoder>
+		<charset>UTF-8</charset>
+	  	<pattern>%resetColor%d{yyyy.MM.dd HH:mm:ss.SSS} [%thread] %myCustomHighlighting(%msg)</pattern>
+	  </encoder>
+  	</appender>
+  	
+  	<appender name="OnlyTextAppender" class="ch.qos.logback.core.ConsoleAppender">
+	  <encoder>
+		<charset>UTF-8</charset>
+	  	<pattern>%resetColor%msg%n</pattern>
+	  </encoder>
+  	</appender>
+	
+	<logger name="STDOUTLogger" additivity="false">
+    	<appender-ref ref="STDOUT" />
+  	</logger>
+
+	<logger name="OnlyTextLogger" additivity="false">
+    	<appender-ref ref="OnlyTextAppender" />
+  	</logger>
+  	
+  	<logger name="SystemErrorsLogger" additivity="false">
+    	<appender-ref ref="SystemErrors" />
+  	</logger>  	
+  	
+  	<logger name="org.docx4j.jaxb.Context" additivity="false" level="info"></logger>
+  	<logger name="org.docx4j.jaxb.Context" additivity="false" level="debug"></logger>
+	
+	<root level="info">
+		<appender-ref ref="CONSOLE" />
+	</root>
+</configuration> 

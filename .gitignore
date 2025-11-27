@@ -1,0 +1,10 @@
+/.gradle/
+/.project
+/.classpath
+/build/
+/bin/
+/.settings/
+/.git1
+/.git2
+/.idea
+/src/org/daylight/jda/auth/SecretTokenImpl.java
